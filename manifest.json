@@ -1,0 +1,27 @@
+{
+  "name": "مدیریت مالی و حسابداری آموزشگاه پرنیای دانش",
+  "short_name": "پرنیای دانش",
+  "description": "نرم‌افزار مدیریت مالی و حسابداری آموزشگاه پرنیای دانش",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#176B87",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پرنیای دانش | مدیریت مالی و حسابداری آموزشگاه</title>
+    <style>
+        :root {
+            --bg-primary: #F5F8FA;
+            --bg-card: #FFFFFF;
+            --bg-sidebar: #0F172A;
+            --bg-sidebar-active: #1E293B;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --text-white: #FFFFFF;
+            --border-color: #E2E8F0;
+            --primary: #176B87;
+            --primary-hover: #12556C;
+            --secondary: #64CCC5;
+            --accent: #2F80ED;
+            --warning: #E67E22;
+            --danger: #E74C3C;
+            --success: #27AE60;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --font-family: Tahoma, Arial, sans-serif;
+            --header-height: 64px;
+            --bottom-nav-height: 60px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #121820;
+            --bg-card: #1A222D;
+            --bg-sidebar: #0B0F15;
+            --bg-sidebar-active: #161F2C;
+            --text-main: #E2E8F0;
+            --text-muted: #94A3B8;
+            --border-color: #2D3748;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+            direction: rtl;
+        }
+
+        #app-sidebar {
+            width: 260px;
+            background-color: var(--bg-sidebar);
+            color: var(--text-white);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-brand {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #FFF;
+        }
+
+        .brand-subtitle {
+            font-size: 0.75rem;
+            color: #94A3B8;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px 8px;
+            list-style: none;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: #CBD5E1;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            margin-bottom: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: var(--bg-sidebar-active);
+            color: var(--secondary);
+        }
+
+        .menu-item svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        #main-wrapper {
+            flex: 1;
+            margin-right: 260px;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            transition: margin-right 0.3s ease;
+        }
+
+        #app-header {
+            height: var(--header-height);
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-icon:hover {
+            background-color: var(--bg-primary);
+        }
+
+        .badge-term {
+            background-color: rgba(23, 107, 135, 0.1);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        #content-area {
+            padding: 24px;
+            flex: 1;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .page-view {
+            display: none;
+        }
+
+        .page-view.active {
+            display: block;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .page-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--primary);
+        }
+
+        .stat-card.success::before { background-color: var(--success); }
+        .stat-card.warning::before { background-color: var(--warning); }
+        .stat-card.danger::before { background-color: var(--danger); }
+        .stat-card.accent::before { background-color: var(--accent); }
+
+        .stat-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .stat-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary { background-color: var(--primary); color: #FFF; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+        .btn-secondary { background-color: var(--bg-primary); color: var(--text-main); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background-color: var(--border-color); }
+        .btn-danger { background-color: var(--danger); color: #FFF; }
+        .btn-success { background-color: var(--success); color: #FFF; }
+        .btn-warning { background-color: var(--warning); color: #FFF; }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        /* Tables */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            font-size: 0.88rem;
+        }
+
+        th {
+            background-color: var(--bg-primary);
+            color: var(--text-muted);
+            padding: 12px 16px;
+            font-weight: bold;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: rgba(0,0,0,0.01); }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .badge-success { background: rgba(39, 174, 96, 0.15); color: var(--success); }
+        .badge-warning { background: rgba(230, 126, 34, 0.15); color: var(--warning); }
+        .badge-danger { background: rgba(231, 76, 60, 0.15); color: var(--danger); }
+        .badge-info { background: rgba(47, 128, 237, 0.15); color: var(--accent); }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        input, select, textarea {
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            padding: 16px;
+        }
+
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-md);
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background-color: var(--bg-primary);
+        }
+
+        /* Mobile Bottom Nav */
+        #bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            height: var(--bottom-nav-height);
+            background-color: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            z-index: 95;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .bottom-nav-item svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* Toast Notifications */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background-color: var(--bg-sidebar);
+            color: var(--text-white);
+            padding: 12px 20px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-md);
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Sample Data Watermark Tag */
+        .sample-tag {
+            background: #FFF3CD;
+            color: #856404;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-right: 6px;
+            display: inline-block;
+        }
+
+        @media (max-width: 992px) {
+            #app-sidebar {
+                transform: translateX(100%);
+            }
+            #app-sidebar.open {
+                transform: translateX(0);
+            }
+            #main-wrapper {
+                margin-right: 0;
+            }
+            #bottom-nav {
+                display: flex;
+            }
+            #content-area {
+                padding-bottom: calc(var(--bottom-nav-height) + 20px);
+            }
+        }
+
+        @media prefers-reduced-motion: reduce {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* Print CSS */
+        @media print {
+            #app-sidebar, #app-header, #bottom-nav, .btn, .modal-backdrop {
+                display: none !important;
+            }
+            #main-wrapper {
+                margin: 0 !important;
+            }
+            .card {
+                border: none !important;
+                box-shadow: none !important;
+            }
+            body {
+                background: #FFF !important;
+                color: #000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside id="app-sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="#FFF"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4l7 3.82 7-3.82v-4L12 17l-7-3.82z"/></svg>
+            </div>
+            <div>
+                <div class="brand-title">پرنیای دانش</div>
+                <div class="brand-subtitle">مدیریت مالی و حسابداری</div>
+            </div>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="menu-item active" onclick="switchPage('dashboard')">
+                <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                داشبورد
+            </li>
+            <li class="menu-item" onclick="switchPage('students')">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                هنرجویان و شهریه
+            </li>
+            <li class="menu-item" onclick="switchPage('courses')">
+                <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                دوره‌ها و کلاس‌ها
+            </li>
+            <li class="menu-item" onclick="switchPage('teachers')">
+                <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+                مربیان
+            </li>
+            <li class="menu-item" onclick="switchPage('contracts')">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                قراردادها و سهم‌بندی
+            </li>
+            <li class="menu-item" onclick="switchPage('incomes')">
+                <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                درآمدها
+            </li>
+            <li class="menu-item" onclick="switchPage('expenses')">
+                <svg viewBox="0 0 24 24"><path d="M19 14V6c0-1.1-.9-2-2-2H7c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2zm-9-1c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-6v12c0 1.1-.9 2-2 2H5v-2h16V7h2z"/></svg>
+                هزینه‌ها
+            </li>
+            <li class="menu-item" onclick="switchPage('items')">
+                <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                خرید و فروش اقلام
+            </li>
+            <li class="menu-item" onclick="switchPage('external')">
+                <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+                کلاس‌های خارج
+            </li>
+            <li class="menu-item" onclick="switchPage('ledger')">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                دفتر تراکنش‌ها
+            </li>
+            <li class="menu-item" onclick="switchPage('payables')">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
+                تعهدات و بدهی‌ها
+            </li>
+            <li class="menu-item" onclick="switchPage('reports')">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                گزارش‌ها
+            </li>
+            <li class="menu-item" onclick="switchPage('settings')">
+                <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                تنظیمات و پشتیبان
+            </li>
+        </ul>
+    </aside>
+
+    <div id="main-wrapper">
+        <header id="app-header">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <button class="btn-icon" onclick="toggleSidebar()" aria-label="منو">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                </button>
+                <div class="badge-term" id="header-term-display">ترم جاری: تابستان ۱۴۰۵</div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="openModal('modal-tuition')">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                    ثبت شهریه
+                </button>
+                <button class="btn-icon" onclick="toggleTheme()" aria-label="تغییر تم">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <main id="content-area">
+            <!-- DASHBOARD PAGE -->
+            <section id="page-dashboard" class="page-view active">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">داشبورد خلاصه مالی</h1>
+                        <p class="stat-sub">نمای کلی از وضعیت درآمدها، هزینه‌ها و سهم‌بندی آموزشگاه</p>
+                    </div>
+                    <div>
+                        <select id="dash-filter-term" onchange="renderDashboard()" style="padding: 8px 12px; border-radius: 8px;">
+                            <option value="current">ترم جاری (تابستان ۱۴۰۵)</option>
+                            <option value="year">سال جاری (۱۴۰۵)</option>
+                            <option value="all">کل دوره فعالیت</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card success" onclick="drillDown('income')">
+                        <span class="stat-title">کل درآمد واقعی</span>
+                        <span class="stat-value" id="dash-total-income">0 تومان</span>
+                        <span class="stat-sub">شهریه + فروش + کلاس خارج</span>
+                    </div>
+                    <div class="stat-card danger" onclick="drillDown('expense')">
+                        <span class="stat-title">کل هزینه‌ها</span>
+                        <span class="stat-value" id="dash-total-expense">0 تومان</span>
+                        <span class="stat-sub">سهم مربیان + عمومی + بیمه/مالیات</span>
+                    </div>
+                    <div class="stat-card accent" onclick="drillDown('profit')">
+                        <span class="stat-title">سود خالص آموزشگاه</span>
+                        <span class="stat-value" id="dash-net-profit">0 تومان</span>
+                        <span class="stat-sub">درآمد منهای تمام هزینه‌ها</span>
+                    </div>
+                    <div class="stat-card warning" onclick="drillDown('pending')">
+                        <span class="stat-title">شهریه‌های معوق</span>
+                        <span class="stat-value" id="dash-pending-tuition">0 تومان</span>
+                        <span class="stat-sub">مطالبات از هنرجویان</span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="drillDown('teacher-share')">
+                        <span class="stat-title">سهم مربیان</span>
+                        <span class="stat-value" id="dash-teacher-share">0 تومان</span>
+                    </div>
+                    <div class="stat-card" onclick="drillDown('venue-share')">
+                        <span class="stat-title">سهم صاحب مکان</span>
+                        <span class="stat-value" id="dash-venue-share">0 تومان</span>
+                    </div>
+                    <div class="stat-card" onclick="drillDown('edu-share')">
+                        <span class="stat-title">سهم آموزش‌وپرورش</span>
+                        <span class="stat-value" id="dash-edu-share">0 تومان</span>
+                    </div>
+                    <div class="stat-card" onclick="drillDown('tax')">
+                        <span class="stat-title">مالیات و بیمه</span>
+                        <span class="stat-value" id="dash-tax-insurance">0 تومان</span>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+                    <div class="card">
+                        <div class="card-header"><h3 class="card-title">نمودار مقایسه‌ای درآمد و هزینه</h3></div>
+                        <canvas id="chart-income-expense" height="200"></canvas>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3 class="card-title">ترکیب هزینه‌های آموزشگاه</h3></div>
+                        <canvas id="chart-expenses-breakdown" height="200"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDENTS & TUITION PAGE -->
+            <section id="page-students" class="page-view">
+                <div class="page-header">
+                    <h1 class="page-title">مدیریت هنرجویان و شهریه</h1>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-secondary" onclick="openModal('modal-student')">+ ثبت هنرجو جدید</button>
+                        <button class="btn btn-primary" onclick="openModal('modal-tuition')">+ ثبت دریافت شهریه</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+                        <input type="text" id="search-student" placeholder="جستجوی نام، کد یا شماره تماس..." oninput="renderStudents()" style="flex: 1; min-width: 200px;">
+                        <select id="filter-student-status" onchange="renderStudents()">
+                            <option value="all">همه وضعیت‌ها</option>
+                            <option value="active">فعال</option>
+                            <option value="debtor">بدهکار</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>کد</th>
+                                    <th>نام و نام خانوادگی</th>
+                                    <th>تماس</th>
+                                    <th>پایه تحصیلی</th>
+                                    <th>شهریه نهایی</th>
+                                    <th>پرداخت شده</th>
+                                    <th>مانده</th>
+                                    <th>وضعیت</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-students-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COURSES & CLASSES PAGE -->
+            <section id="page-courses" class="page-view">
+                <div class="page-header">
+                    <h1 class="page-title">دوره‌ها و کلاس‌های آموزشی</h1>
+                    <button class="btn btn-primary" onclick="openModal('modal-course')">+ تعریف دوره/کلاس جدید</button>
+                </div>
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>عنوان دوره/کلاس</th>
+                                    <th>مربی مربوطه</th>
+                                    <th>ترم</th>
+                                    <th>شهریه مصوب</th>
+                                    <th>تعداد ثبت‌نامی</th>
+                                    <th>قرارداد مالی متصل</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-courses-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEACHERS PAGE -->
+            <section id="page-teachers" class="page-view">
+                <div class="page-header">
+                    <h1 class="page-title">مدیریت مربیان و مدرسین</h1>
+                    <button class="btn btn-primary" onclick="openModal('modal-teacher')">+ ثبت مربی جدید</button>
+                </div>
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>نام مربی</th>
+                                    <th>تخصص</th>
+                                    <th>شماره تماس</th>
+                                    <th>مجموع کارکرد مبنا</th>
+                                    <th>سهم محاسبه‌شده</th>
+                                    <th>پرداخت‌شده</th>
+                                    <th>مانده قابل پرداخت</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-teachers-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTRACTS PAGE -->
+            <section id="page-contracts" class="page-view">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">قراردادها و سهم‌بندی مالی</h1>
+                        <p class="stat-sub">تمام درصدها کاملاً پویا و دستی قابل تنظیم هستند</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('modal-contract')">+ تعریف قرارداد مالی جدید</button>
+                </div>
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>شماره / عنوان قرارداد</th>
+                                    <th>مربی / دوره</th>
+                                    <th>ترم / سال</th>
+                                    <th>سهم مربی</th>
+                                    <th>مکان</th>
+                                    <th>آموزش‌وپرورش</th>
+                                    <th>مالیات</th>
+                                    <th>سهم آموزشگاه</th>
+                                    <th>نسخه</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-contracts-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INCOMES PAGE -->
+            <section id="page-incomes" class="page-view">
+                <div class="page-header">
+                    <h1 class="page-title">درآمدهای آموزشگاه</h1>
+                    <button class="btn btn-primary" onclick="openModal('modal-income')">+ ثبت درآمد متفرقه</button>
+                </div>
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>شناسه</th>
+                                    <th>منبع درآمد</th>
+                                    <th>مبلغ</th>
+                                    <th>تاریخ</th>
+                                    <th>طرف حساب</th>
+                                    <th>توضیحات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-incomes-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXPENSES PAGE -->
+            <section id="page-expenses" class="page-view">
+                <div class="page-header">
+                    <h1 class="page-title">هزینه‌های عمومی و عملیاتی</h1>
+                    <button class="btn btn-primary" onclick="openModal('modal-expense')">+ ثبت هزینه جدید</button>
+                </div>
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>عنوان هزینه</th>
+                                    <th>دسته‌بندی</th>
+                                    <th>مبلغ</th>
+                                    <th>تاریخ</th>
+                                    <th>طرف حساب</th>
+                                    <th>روش پرداخت</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-expenses-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ITEMS (PURCHASE/SALE) PAGE -->
+            <section id="page-items" class="page-view">
+                <div class="page-header">
+                    <h1 class="page-title">خرید و فروش اقلام آموزشی</h1>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-secondary" onclick="openModal('modal-product')">+ انبار کالاها</button>
+                        <button class="btn btn-secondary" onclick="openModal('modal-purchase')">+ ثبت فاکتور خرید</button>
+                        <button class="btn btn-primary" onclick="openModal('modal-sale')">+ ثبت فاکتور فروش</button>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card accent">
+                        <span class="stat-title">کل فروش اقلام</span>
+                        <span class="stat-value" id="item-total-sales">0 تومان</span>
+                    </div>
+                    <div class="stat-card warning">
+                        <span class="stat-title">قیمت تمام‌شده کالای فروخته‌شده</span>
+                        <span class="stat-value" id="item-total-cogs">0 تومان</span>
+                    </div>
+                    <div class="stat-card success">
+                        <span class="stat-title">سود ناخالص فروش اقلام</span>
+                        <span class="stat-value" id="item-total-profit">0 تومان</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3 class="card-title">لیست کالاها و موجودی انبار</h3></div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>کد</th>
+                                    <th>نام کالا</th>
+                                    <th>قیمت خرید میانگین</th>
+                                    <th>قیمت فروش</th>
+                                    <th>موجودی</th>
+                                    <th>ارزش انبار</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-products-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXTERNAL CLASSES PAGE -->
+            <section id="page-external" class="page-view">
+                <div class="page-header">
+                    <h1 class="page-title">کلاس‌های خارج از آموزشگاه</h1>
+                    <button class="btn btn-primary" onclick="openModal('modal-external')">+ ثبت کلاس جدید خارجی</button>
+                </div>
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>نام کلاس/مدرسه</th>
+                                    <th>مدرس</th>
+                                    <th>شهریه کل</th>
+                                    <th>درصد سهم آموزشگاه</th>
+                                    <th>سهم آموزشگاه</th>
+                                    <th>واریزشده</th>
+                                    <th>مانده</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-external-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEDGER PAGE -->
+            <section id="page-ledger" class="page-view">
+                <div class="page-header">
+                    <h1 class="page-title">دفتر مرکزی تراکنش‌ها</h1>
+                    <button class="btn btn-secondary" onclick="exportCSV()">دریافت خروجی Excel / CSV</button>
+                </div>
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>شناسه</th>
+                                    <th>تاریخ</th>
+                                    <th>نوع تراکنش</th>
+                                    <th>دسته</th>
+                                    <th>مبلغ</th>
+                                    <th>طرف حساب</th>
+                                    <th>توضیحات</th>
+                                    <th>وضعیت</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-ledger-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAYABLES & COMMITMENTS PAGE -->
+            <section id="page-payables" class="page-view">
+                <div class="page-header">
+                    <h1 class="page-title">تعهدات، بدهی‌ها و مطالبات</h1>
+                </div>
+                <div class="card">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>طرف حساب / عنوان تعهد</th>
+                                    <th>نوع تعهد</th>
+                                    <th>مبلغ تعهدشده</th>
+                                    <th>پرداخت/دریافت شده</th>
+                                    <th>مانده نهایی</th>
+                                    <th>عملیات تسویه</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-payables-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REPORTS PAGE -->
+            <section id="page-reports" class="page-view">
+                <div class="page-header">
+                    <h1 class="page-title">گزارش جامع مالی «پرنیای دانش»</h1>
+                    <button class="btn btn-primary" onclick="window.print()">چاپ گزارش (Print)</button>
+                </div>
+                <div class="card">
+                    <div style="text-align: center; margin-bottom: 24px;">
+                        <h2>گزارش سود و زیان جامع آموزشگاه</h2>
+                        <p id="report-date-str" class="stat-sub"></p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div style="border: 1px solid var(--border-color); padding: 16px; border-radius: var(--radius-sm);">
+                            <h3 style="color: var(--success); margin-bottom: 12px;">درآمدها (کل)</h3>
+                            <div style="display: flex; justify-content: space-between; padding: 6px 0;"><span>درآمد شهریه:</span><span id="rep-tuition">0</span></div>
+                            <div style="display: flex; justify-content: space-between; padding: 6px 0;"><span>فروش اقلام:</span><span id="rep-sales">0</span></div>
+                            <div style="display: flex; justify-content: space-between; padding: 6px 0;"><span>سهم کلاس‌های خارج:</span><span id="rep-external">0</span></div>
+                            <div style="display: flex; justify-content: space-between; padding: 6px 0;"><span>سایر درآمدها:</span><span id="rep-other-income">0</span></div>
+                            <hr style="margin: 8px 0; border: none; border-top: 1px dashed var(--border-color);">
+                            <div style="display: flex; justify-content: space-between; font-weight: bold;"><span>جمع کل درآمدها:</span><span id="rep-total-income">0</span></div>
+                        </div>
+
+                        <div style="border: 1px solid var(--border-color); padding: 16px; border-radius: var(--radius-sm);">
+                            <h3 style="color: var(--danger); margin-bottom: 12px;">هزینه‌ها (کل)</h3>
+                            <div style="display: flex; justify-content: space-between; padding: 6px 0;"><span>سهم پرداخت شده مربیان:</span><span id="rep-teachers">0</span></div>
+                            <div style="display: flex; justify-content: space-between; padding: 6px 0;"><span>سهم مکان:</span><span id="rep-venue">0</span></div>
+                            <div style="display: flex; justify-content: space-between; padding: 6px 0;"><span>سهم آموزش‌وپرورش:</span><span id="rep-edu">0</span></div>
+                            <div style="display: flex; justify-content: space-between; padding: 6px 0;"><span>مالیات و بیمه:</span><span id="rep-tax">0</span></div>
+                            <div style="display: flex; justify-content: space-between; padding: 6px 0;"><span>قیمت تمام‌شده کالای فروخته‌شده:</span><span id="rep-cogs">0</span></div>
+                            <div style="display: flex; justify-content: space-between; padding: 6px 0;"><span>هزینه‌های عمومی و قبوض:</span><span id="rep-general">0</span></div>
+                            <hr style="margin: 8px 0; border: none; border-top: 1px dashed var(--border-color);">
+                            <div style="display: flex; justify-content: space-between; font-weight: bold;"><span>جمع کل هزینه‌ها:</span><span id="rep-total-expense">0</span></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 24px; background: rgba(23, 107, 135, 0.1); padding: 20px; border-radius: var(--radius-md); text-align: center;">
+                        <h3>سود خالص نهایی: <span id="rep-net-profit" style="color: var(--primary); font-size: 1.5rem;">0 تومان</span></h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS PAGE -->
+            <section id="page-settings" class="page-view">
+                <div class="page-header">
+                    <h1 class="page-title">تنظیمات و پشتیبان‌گیری داده‌ها</h1>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">پشتیبان‌گیری و بازیابی (JSON)</h3>
+                    <p class="stat-sub" style="margin-bottom: 16px;">میتوانید تمام اطلاعات آموزشگاه را به‌صورت فایل JSON پشتیبان گرفته و یا بازیابی کنید.</p>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="backupJSON()">دانلود بکاپ کامل (JSON)</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('file-restore').click()">بازیابی اطلاعات از فایل</button>
+                        <input type="file" id="file-restore" style="display: none;" accept=".json" onchange="restoreJSON(event)">
+                        <button class="btn btn-danger" onclick="purgeSampleData()">حذف تمام «داده‌های نمونه»</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION -->
+    <nav id="bottom-nav">
+        <div class="bottom-nav-item active" onclick="switchPage('dashboard')">
+            <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            داشبورد
+        </div>
+        <div class="bottom-nav-item" onclick="switchPage('students')">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            هنرجویان
+        </div>
+        <div class="bottom-nav-item" onclick="switchPage('contracts')">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            قراردادها
+        </div>
+        <div class="bottom-nav-item" onclick="switchPage('reports')">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+            گزارش‌ها
+        </div>
+    </nav>
+
+    <!-- MODAL: TUITION PAYMENT WIZARD -->
+    <div class="modal-backdrop" id="modal-tuition">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>ثبت پرداخت شهریه و سهم‌بندی خودکار</h3>
+                <button class="btn-icon" onclick="closeModal('modal-tuition')">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-tuition" onsubmit="saveTuition(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>انتخاب هنرجو</label>
+                            <select id="tuition-student-id" required onchange="updateTuitionWizard()"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>انتخاب دوره / کلاس</label>
+                            <select id="tuition-course-id" required onchange="updateTuitionWizard()"></select>
+                        </div>
+                        <div class="form-group">
+                            <label>مبلغ واقعی دریافت‌شده (تومان)</label>
+                            <input type="number" id="tuition-amount" required min="0" oninput="updateTuitionWizard()">
+                        </div>
+                        <div class="form-group">
+                            <label>قرارداد مالی اعمالی</label>
+                            <select id="tuition-contract-id" required onchange="updateTuitionWizard()"></select>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Contract Split Preview -->
+                    <div id="tuition-split-preview" style="margin-top: 20px; background: var(--bg-primary); padding: 16px; border-radius: var(--radius-sm);">
+                        <h4 style="margin-bottom: 8px;">پیش‌نمایش محاسبه سهم‌ها از مبلغ دریافت شده:</h4>
+                        <div id="split-breakdown-list" style="font-size: 0.85rem;"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-tuition')">انصراف</button>
+                <button class="btn btn-primary" onclick="document.getElementById('form-tuition').requestSubmit()">ثبت نهایی شهریه</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: STUDENT FORM -->
+    <div class="modal-backdrop" id="modal-student">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>ثبت / ویرایش اطلاعات هنرجو</h3>
+                <button class="btn-icon" onclick="closeModal('modal-student')">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-student" onsubmit="saveStudent(event)">
+                    <input type="hidden" id="student-id">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>نام</label>
+                            <input type="text" id="student-firstname" required>
+                        </div>
+                        <div class="form-group">
+                            <label>نام خانوادگی</label>
+                            <input type="text" id="student-lastname" required>
+                        </div>
+                        <div class="form-group">
+                            <label>شماره تماس</label>
+                            <input type="text" id="student-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label>پایه تحصیلی</label>
+                            <input type="text" id="student-grade">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-student')">انصراف</button>
+                <button class="btn btn-primary" onclick="document.getElementById('form-student').requestSubmit()">ذخیره هنرجو</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CONTRACT FORM (Dynamic Percentages) -->
+    <div class="modal-backdrop" id="modal-contract">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>تعریف / ویرایش قرارداد سهم‌بندی مالی</h3>
+                <button class="btn-icon" onclick="closeModal('modal-contract')">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-contract" onsubmit="saveContract(event)">
+                    <input type="hidden" id="contract-id">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>عنوان قرارداد</label>
+                            <input type="text" id="contract-title" placeholder="مثال: قرارداد رباتیک تابستان" required>
+                        </div>
+                        <div class="form-group">
+                            <label>مربی مربوطه</label>
+                            <select id="contract-teacher-id" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>درصد سهم مربی (%)</label>
+                            <input type="number" id="contract-p-teacher" min="0" max="100" value="40" oninput="validateContractPercentages()">
+                        </div>
+                        <div class="form-group">
+                            <label>درصد سهم صاحب مکان (%)</label>
+                            <input type="number" id="contract-p-venue" min="0" max="100" value="10" oninput="validateContractPercentages()">
+                        </div>
+                        <div class="form-group">
+                            <label>درصد سهم آموزش‌وپرورش (%)</label>
+                            <input type="number" id="contract-p-edu" min="0" max="100" value="5" oninput="validateContractPercentages()">
+                        </div>
+                        <div class="form-group">
+                            <label>درصد مالیات (%)</label>
+                            <input type="number" id="contract-p-tax" min="0" max="100" value="3" oninput="validateContractPercentages()">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 16px; background: var(--bg-primary); padding: 12px; border-radius: var(--radius-sm);">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>مجموع درصدهای تعیین شده:</span>
+                            <span id="contract-total-p-display" style="font-weight: bold;">58%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 4px;">
+                            <span>سهم باقی‌مانده برای آموزشگاه:</span>
+                            <span id="contract-inst-p-display" style="font-weight: bold; color: var(--success);">42%</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('modal-contract')">انصراف</button>
+                <button class="btn btn-primary" onclick="document.getElementById('form-contract').requestSubmit()">ذخیره قرارداد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DRILL DOWN MODAL -->
+    <div class="modal-backdrop" id="modal-drilldown">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="drilldown-title">ریز محاسبات و جزئیات</h3>
+                <button class="btn-icon" onclick="closeModal('modal-drilldown')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr id="drilldown-head"></tr>
+                        </thead>
+                        <tbody id="drilldown-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        const DB_NAME = 'ParniyaDaneshAccountingDB';
+        const DB_VERSION = 1;
+        let db = null;
+
+        // In-Memory App State
+        const AppState = {
+            students: [],
+            teachers: [],
+            courses: [],
+            contracts: [],
+            tuitions: [],
+            expenses: [],
+            incomes: [],
+            products: [],
+            purchases: [],
+            sales: [],
+            externalClasses: [],
+            ledger: []
+        };
+
+        // Open IndexedDB
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = (e) => {
+                    db = e.target.result;
+                    const stores = ['students', 'teachers', 'courses', 'contracts', 'tuitions', 'expenses', 'incomes', 'products', 'purchases', 'sales', 'externalClasses', 'ledger'];
+                    stores.forEach(s => {
+                        if (!db.objectStoreNames.contains(s)) {
+                            db.createObjectStore(s, { keyPath: 'id' });
+                        }
+                    });
+                };
+                request.onsuccess = (e) => {
+                    db = e.target.result;
+                    resolve(db);
+                };
+                request.onerror = (e) => reject(e);
+            });
+        }
+
+        async function saveData(storeName, item) {
+            return new Promise((resolve) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                tx.objectStore(storeName).put(item);
+                tx.oncomplete = () => resolve();
+            });
+        }
+
+        async function loadAllData() {
+            const stores = ['students', 'teachers', 'courses', 'contracts', 'tuitions', 'expenses', 'incomes', 'products', 'purchases', 'sales', 'externalClasses', 'ledger'];
+            for (let s of stores) {
+                AppState[s] = await new Promise((res) => {
+                    const tx = db.transaction(s, 'readonly');
+                    const req = tx.objectStore(s).getAll();
+                    req.onsuccess = () => res(req.result || []);
+                });
+            }
+
+            // Seed Sample Data if empty
+            if (AppState.students.length === 0 && AppState.teachers.length === 0) {
+                await seedSampleData();
+            }
+        }
+
+        async function seedSampleData() {
+            const sampleTeacher = { id: 't1', name: 'استاد علی محمدی', phone: '09121112233', spec: 'هوش مصنوعی و رباتیک', isSample: true };
+            const sampleStudent = { id: 's1', firstname: 'رضا', lastname: 'احمدی', phone: '09351234567', grade: 'نهم', isSample: true };
+            const sampleContract = {
+                id: 'c1',
+                title: 'قرارداد استاندارد مربی - تابستان',
+                teacherId: 't1',
+                pTeacher: 40,
+                pVenue: 10,
+                pEdu: 5,
+                pTax: 3,
+                pInst: 42,
+                version: 1,
+                isSample: true
+            };
+            const sampleCourse = { id: 'cr1', title: 'دوره پیشرفته AI', teacherId: 't1', fee: 5000000, contractId: 'c1', isSample: true };
+
+            await saveData('teachers', sampleTeacher);
+            await saveData('students', sampleStudent);
+            await saveData('contracts', sampleContract);
+            await saveData('courses', sampleCourse);
+
+            await loadAllData();
+        }
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.menu-item, .bottom-nav-item').forEach(m => m.classList.remove('active'));
+
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.classList.add('active');
+
+            // Render Page Content
+            if (pageId === 'dashboard') renderDashboard();
+            if (pageId === 'students') renderStudents();
+            if (pageId === 'courses') renderCourses();
+            if (pageId === 'teachers') renderTeachers();
+            if (pageId === 'contracts') renderContracts();
+            if (pageId === 'items') renderItems();
+            if (pageId === 'ledger') renderLedger();
+            if (pageId === 'reports') renderReports();
+            if (pageId === 'expenses') renderExpenses();
+            if (pageId === 'payables') renderPayables();
+        }
+
+        function toggleSidebar() {
+            document.getElementById('app-sidebar').classList.toggle('open');
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const target = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', target);
+            localStorage.setItem('parniya_theme', target);
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            if (id === 'modal-tuition') populateTuitionDropdowns();
+            if (id === 'modal-contract') populateContractTeacherDropdown();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function formatMoney(num) {
+            return (num || 0).toLocaleString('fa-IR') + ' تومان';
+        }
+
+        function renderDashboard() {
+            let totalIncome = 0;
+            let totalExpense = 0;
+            let teacherShareTotal = 0;
+            let venueShareTotal = 0;
+            let eduShareTotal = 0;
+            let taxTotal = 0;
+
+            AppState.tuitions.forEach(t => {
+                totalIncome += (t.amount || 0);
+                teacherShareTotal += (t.splits?.teacher || 0);
+                venueShareTotal += (t.splits?.venue || 0);
+                eduShareTotal += (t.splits?.edu || 0);
+                taxTotal += (t.splits?.tax || 0);
+            });
+
+            AppState.expenses.forEach(e => {
+                totalExpense += (e.amount || 0);
+            });
+
+            totalExpense += (teacherShareTotal + venueShareTotal + eduShareTotal + taxTotal);
+            const netProfit = totalIncome - totalExpense;
+
+            document.getElementById('dash-total-income').textContent = formatMoney(totalIncome);
+            document.getElementById('dash-total-expense').textContent = formatMoney(totalExpense);
+            document.getElementById('dash-net-profit').textContent = formatMoney(netProfit);
+            document.getElementById('dash-teacher-share').textContent = formatMoney(teacherShareTotal);
+            document.getElementById('dash-venue-share').textContent = formatMoney(venueShareTotal);
+            document.getElementById('dash-edu-share').textContent = formatMoney(eduShareTotal);
+            document.getElementById('dash-tax-insurance').textContent = formatMoney(taxTotal);
+
+            drawChartIncomeExpense(totalIncome, totalExpense);
+            drawChartExpenses(teacherShareTotal, venueShareTotal, eduShareTotal, taxTotal);
+        }
+
+        function drawChartIncomeExpense(inc, exp) {
+            const canvas = document.getElementById('chart-income-expense');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const max = Math.max(inc, exp, 1);
+            const hInc = (inc / max) * 120;
+            const hExp = (exp / max) * 120;
+
+            // Bar 1 - Income
+            ctx.fillStyle = '#27AE60';
+            ctx.fillRect(60, 160 - hInc, 50, hInc);
+
+            // Bar 2 - Expense
+            ctx.fillStyle = '#E74C3C';
+            ctx.fillRect(150, 160 - hExp, 50, hExp);
+
+            ctx.fillStyle = '#64748B';
+            ctx.font = '12px Tahoma';
+            ctx.fillText('درآمد', 70, 180);
+            ctx.fillText('هزینه', 160, 180);
+        }
+
+        function drawChartExpenses(t, v, e, tax) {
+            const canvas = document.getElementById('chart-expenses-breakdown');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const total = t + v + e + tax || 1;
+            let start = 0;
+            const colors = ['#176B87', '#64CCC5', '#2F80ED', '#E67E22'];
+            const data = [t, v, e, tax];
+
+            data.forEach((val, idx) => {
+                const slice = (val / total) * 2 * Math.PI;
+                ctx.beginPath();
+                ctx.arc(100, 100, 60, start, start + slice);
+                ctx.lineTo(100, 100);
+                ctx.fillStyle = colors[idx];
+                ctx.fill();
+                start += slice;
+            });
+        }
+
+        function renderStudents() {
+            const tbody = document.getElementById('table-students-body');
+            tbody.innerHTML = '';
+
+            AppState.students.forEach(s => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${s.id}</td>
+                    <td>${s.isSample ? '<span class="sample-tag">نمونه</span>' : ''}${s.firstname} ${s.lastname}</td>
+                    <td>${s.phone}</td>
+                    <td>${s.grade || '-'}</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td><span class="badge badge-success">فعال</span></td>
+                    <td><button class="btn btn-secondary" onclick="deleteStudent('${s.id}')">حذف</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function saveStudent(e) {
+            e.preventDefault();
+            const fn = document.getElementById('student-firstname').value;
+            const ln = document.getElementById('student-lastname').value;
+            const ph = document.getElementById('student-phone').value;
+            const gr = document.getElementById('student-grade').value;
+
+            const newStudent = {
+                id: 's' + Date.now(),
+                firstname: fn,
+                lastname: ln,
+                phone: ph,
+                grade: gr
+            };
+
+            await saveData('students', newStudent);
+            AppState.students.push(newStudent);
+            closeModal('modal-student');
+            renderStudents();
+            showToast('هنرجوی جدید با موفقیت ثبت شد.');
+        }
+
+        function populateTuitionDropdowns() {
+            const sSelect = document.getElementById('tuition-student-id');
+            sSelect.innerHTML = AppState.students.map(s => `<option value="${s.id}">${s.firstname} ${s.lastname}</option>`).join('');
+
+            const cSelect = document.getElementById('tuition-course-id');
+            cSelect.innerHTML = AppState.courses.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+
+            const conSelect = document.getElementById('tuition-contract-id');
+            conSelect.innerHTML = AppState.contracts.map(cnt => `<option value="${cnt.id}">${cnt.title}</option>`).join('');
+
+            updateTuitionWizard();
+        }
+
+        function updateTuitionWizard() {
+            const amount = parseFloat(document.getElementById('tuition-amount').value) || 0;
+            const contractId = document.getElementById('tuition-contract-id').value;
+            const contract = AppState.contracts.find(c => c.id === contractId);
+
+            const breakdown = document.getElementById('split-breakdown-list');
+            if (!contract || amount <= 0) {
+                breakdown.innerHTML = 'مبلغ را وارد کرده و قرارداد مربوطه را انتخاب کنید.';
+                return;
+            }
+
+            const tShare = (amount * contract.pTeacher) / 100;
+            const vShare = (amount * contract.pVenue) / 100;
+            const eShare = (amount * contract.pEdu) / 100;
+            const taxShare = (amount * contract.pTax) / 100;
+            const instShare = (amount * contract.pInst) / 100;
+
+            breakdown.innerHTML = `
+                <div>• سهم مربی (${contract.pTeacher}%): <b>${formatMoney(tShare)}</b></div>
+                <div>• سهم مکان (${contract.pVenue}%): <b>${formatMoney(vShare)}</b></div>
+                <div>• آموزش‌وپرورش (${contract.pEdu}%): <b>${formatMoney(eShare)}</b></div>
+                <div>• مالیات (${contract.pTax}%): <b>${formatMoney(taxShare)}</b></div>
+                <div style="color: var(--success); font-weight: bold; margin-top: 4px;">• سهم صافی آموزشگاه (${contract.pInst}%): ${formatMoney(instShare)}</div>
+            `;
+        }
+
+        async function saveTuition(e) {
+            e.preventDefault();
+            const studentId = document.getElementById('tuition-student-id').value;
+            const courseId = document.getElementById('tuition-course-id').value;
+            const contractId = document.getElementById('tuition-contract-id').value;
+            const amount = parseFloat(document.getElementById('tuition-amount').value);
+
+            const contract = AppState.contracts.find(c => c.id === contractId);
+
+            const record = {
+                id: 't_' + Date.now(),
+                studentId,
+                courseId,
+                contractId,
+                amount,
+                date: new Date().toLocaleDateString('fa-IR'),
+                splits: {
+                    teacher: (amount * contract.pTeacher) / 100,
+                    venue: (amount * contract.pVenue) / 100,
+                    edu: (amount * contract.pEdu) / 100,
+                    tax: (amount * contract.pTax) / 100,
+                    inst: (amount * contract.pInst) / 100
+                }
+            };
+
+            await saveData('tuitions', record);
+            AppState.tuitions.push(record);
+
+            // Add transaction entry into central ledger
+            const ledgerEntry = {
+                id: 'led_' + Date.now(),
+                type: 'درآمد شهریه',
+                amount: amount,
+                date: record.date,
+                status: 'تایید شده'
+            };
+            await saveData('ledger', ledgerEntry);
+            AppState.ledger.push(ledgerEntry);
+
+            closeModal('modal-tuition');
+            renderDashboard();
+            showToast('شهریه و سهم‌بندی با موفقیت ثبت شد.');
+        }
+
+        function renderContracts() {
+            const tbody = document.getElementById('table-contracts-body');
+            tbody.innerHTML = '';
+
+            AppState.contracts.forEach(c => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${c.title}</td>
+                    <td>-</td>
+                    <td>تابستان ۱۴۰۵</td>
+                    <td>${c.pTeacher}%</td>
+                    <td>${c.pVenue}%</td>
+                    <td>${c.pEdu}%</td>
+                    <td>${c.pTax}%</td>
+                    <td><b>${c.pInst}%</b></td>
+                    <td><span class="badge badge-info">نسخه ${c.version || 1}</span></td>
+                    <td><button class="btn btn-secondary" onclick="deleteContract('${c.id}')">حذف</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function populateContractTeacherDropdown() {
+            const select = document.getElementById('contract-teacher-id');
+            select.innerHTML = AppState.teachers.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+        }
+
+        function validateContractPercentages() {
+            const pt = parseFloat(document.getElementById('contract-p-teacher').value) || 0;
+            const pv = parseFloat(document.getElementById('contract-p-venue').value) || 0;
+            const pe = parseFloat(document.getElementById('contract-p-edu').value) || 0;
+            const ptax = parseFloat(document.getElementById('contract-p-tax').value) || 0;
+
+            const sum = pt + pv + pe + ptax;
+            const rem = 100 - sum;
+
+            document.getElementById('contract-total-p-display').textContent = sum + '%';
+            const instDisp = document.getElementById('contract-inst-p-display');
+
+            if (sum > 100) {
+                instDisp.textContent = 'خطا! مجموع بیشتر از ۱۰۰٪ است';
+                instDisp.style.color = 'var(--danger)';
+            } else {
+                instDisp.textContent = rem + '%';
+                instDisp.style.color = 'var(--success)';
+            }
+        }
+
+        async function saveContract(e) {
+            e.preventDefault();
+            const pt = parseFloat(document.getElementById('contract-p-teacher').value) || 0;
+            const pv = parseFloat(document.getElementById('contract-p-venue').value) || 0;
+            const pe = parseFloat(document.getElementById('contract-p-edu').value) || 0;
+            const ptax = parseFloat(document.getElementById('contract-p-tax').value) || 0;
+
+            if (pt + pv + pe + ptax > 100) {
+                alert('مجموع درصدهای سهم‌بندی نمی‌تواند بیشتر از ۱۰۰٪ باشد.');
+                return;
+            }
+
+            const contract = {
+                id: 'cnt_' + Date.now(),
+                title: document.getElementById('contract-title').value,
+                teacherId: document.getElementById('contract-teacher-id').value,
+                pTeacher: pt,
+                pVenue: pv,
+                pEdu: pe,
+                pTax: ptax,
+                pInst: 100 - (pt + pv + pe + ptax),
+                version: 1
+            };
+
+            await saveData('contracts', contract);
+            AppState.contracts.push(contract);
+            closeModal('modal-contract');
+            renderContracts();
+            showToast('قرارداد مالی جدید ثبت گردید.');
+        }
+
+        function renderReports() {
+            document.getElementById('report-date-str').textContent = 'تاریخ تنظیم: ' + new Date().toLocaleDateString('fa-IR');
+
+            let tuitionTotal = 0;
+            let teacherSplits = 0;
+            let venueSplits = 0;
+            let eduSplits = 0;
+            let taxSplits = 0;
+
+            AppState.tuitions.forEach(t => {
+                tuitionTotal += t.amount;
+                teacherSplits += t.splits.teacher;
+                venueSplits += t.splits.venue;
+                eduSplits += t.splits.edu;
+                taxSplits += t.splits.tax;
+            });
+
+            document.getElementById('rep-tuition').textContent = formatMoney(tuitionTotal);
+            document.getElementById('rep-total-income').textContent = formatMoney(tuitionTotal);
+
+            document.getElementById('rep-teachers').textContent = formatMoney(teacherSplits);
+            document.getElementById('rep-venue').textContent = formatMoney(venueSplits);
+            document.getElementById('rep-edu').textContent = formatMoney(eduSplits);
+            document.getElementById('rep-tax').textContent = formatMoney(taxSplits);
+
+            const expTotal = teacherSplits + venueSplits + eduSplits + taxSplits;
+            document.getElementById('rep-total-expense').textContent = formatMoney(expTotal);
+
+            const net = tuitionTotal - expTotal;
+            document.getElementById('rep-net-profit').textContent = formatMoney(net);
+        }
+
+        function drillDown(type) {
+            const head = document.getElementById('drilldown-head');
+            const body = document.getElementById('drilldown-body');
+
+            if (type === 'income' || type === 'teacher-share') {
+                head.innerHTML = `<th>شناسه</th><th>تاریخ</th><th>مبلغ</th><th>توضیح</th>`;
+                body.innerHTML = AppState.tuitions.map(t => `
+                    <tr>
+                        <td>${t.id}</td>
+                        <td>${t.date}</td>
+                        <td>${formatMoney(type === 'income' ? t.amount : t.splits.teacher)}</td>
+                        <td>${type === 'income' ? 'شهریه' : 'سهم مربی'}</td>
+                    </tr>
+                `).join('');
+                document.getElementById('drilldown-title').textContent = 'جزئیات محاسباتی ' + (type === 'income' ? 'درآمدها' : 'سهم مربیان');
+                openModal('modal-drilldown');
+            }
+        }
+
+        async function purgeSampleData() {
+            if (!confirm('آیا از حذف تمام داده‌های نمونه پیش‌فرض اطمینان دارید؟')) return;
+
+            const stores = ['students', 'teachers', 'courses', 'contracts'];
+            for (let s of stores) {
+                const samples = AppState[s].filter(x => x.isSample);
+                for (let item of samples) {
+                    const tx = db.transaction(s, 'readwrite');
+                    tx.objectStore(s).delete(item.id);
+                }
+            }
+            await loadAllData();
+            switchPage('dashboard');
+            showToast('تمام داده‌های نمونه پاک‌سازی شدند.');
+        }
+
+        function backupJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(AppState, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `ParniyaDanesh_Backup_${Date.now()}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        window.onload = async function() {
+            await initDB();
+            await loadAllData();
+
+            // Saved Theme
+            const savedTheme = localStorage.getItem('parniya_theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            renderDashboard();
+        };
+    </script>
+</body>
+</html>
